@@ -67,18 +67,7 @@
   }
   .masthead.compact .paper-tagline { opacity: 0; max-height: 0; margin: 0; }
 
-  /* ── BREAKING TICKER ── */
-  .breaking-bar {
-    background: var(--gold); color: var(--ink);
-    font-family: 'Oswald', sans-serif; font-size: 0.75rem;
-    letter-spacing: 0.25em; text-transform: uppercase; font-weight: 700;
-    overflow: hidden; white-space: nowrap; padding: 0.45rem 0;
-  }
-  .ticker-track {
-    display: inline-block;
-    animation: ticker 40s linear infinite;
-  }
-  .ticker-sep { margin: 0 2rem; opacity: 0.4; }
+  /* ── MARQUEE LOOP (KEYFRAMES SHARED) ── */
   @keyframes ticker {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
@@ -329,6 +318,64 @@
   .footer-tagline { color: var(--gold); margin-bottom: 1.2rem; letter-spacing: 0.35em; }
   .footer-rule { width: 50px; height: 1px; background: #333; margin: 1rem auto; }
 
+
+  /* ── SPECIAL SECTION SPOTLIGHT ── */
+  .section-spotlight { background: #f7e5e1; padding: 5rem 2rem 0; }
+  .spotlight-box {
+    max-width: 1136px; margin: 0 auto;
+    border-top: 3px double var(--ink); border-bottom: 3px double var(--ink);
+    text-align: center; padding: 3.5rem 2rem;
+  }
+  .spotlight-eyebrow {
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: #c74a3e; margin-bottom: 1rem;
+  }
+  .spotlight-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 900;
+    line-height: 1.05; color: var(--ink);
+  }
+  .spotlight-tag {
+    font-family: 'Oswald', sans-serif; font-size: 0.7rem;
+    letter-spacing: 0.35em; text-transform: uppercase;
+    color: #c74a3e; margin-top: 0.6rem;
+  }
+  .spotlight-rule { width: 60px; height: 2px; background: #c74a3e; margin: 1.5rem auto; }
+  .spotlight-body {
+    max-width: 720px; margin: 0 auto;
+    font-size: 1rem; line-height: 1.85; color: #555;
+  }
+  .spotlight-stats {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    max-width: 800px; margin: 2.4rem auto 0; border: 1px solid #ccc;
+  }
+  .spotlight-stat { padding: 1.2rem 0.8rem; border-right: 1px solid #ccc; }
+  .spotlight-stat:last-child { border-right: none; }
+  .spotlight-stat-num {
+    font-family: 'Playfair Display', serif; font-weight: 900;
+    font-size: clamp(1.6rem, 3vw, 2.2rem); color: #c74a3e; line-height: 1;
+  }
+  .spotlight-stat-label {
+    font-family: 'Oswald', sans-serif; font-size: 0.58rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--mid); margin-top: 0.5rem;
+  }
+  .spotlight-links {
+    display: flex; gap: 1rem; justify-content: center;
+    flex-wrap: wrap; margin-top: 2.4rem;
+  }
+  .spotlight-link {
+    display: inline-block; text-decoration: none;
+    font-family: 'Oswald', sans-serif; font-size: 0.68rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.85rem 1.7rem; border: 1.5px solid #c74a3e; color: #c74a3e;
+    transition: background 0.3s, color 0.3s, border-color 0.3s;
+  }
+  .spotlight-link:hover { background: #c74a3e; color: var(--paper); }
+  .spotlight-link.solid { background: #c74a3e; color: var(--paper); }
+  .spotlight-link.solid:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
   /* ── ANIMATIONS ── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(22px); }
@@ -346,6 +393,16 @@
     .case-card:last-child { border-bottom: none; }
     .masthead-top { font-size: 0.55rem; }
   }
+
+  @media (max-width: 800px) {
+    .section-spotlight { padding: 3.5rem 1.5rem 0; }
+    .spotlight-box { padding: 2.5rem 0.5rem; }
+    .spotlight-stats { grid-template-columns: 1fr 1fr; }
+    .spotlight-stat:nth-child(2n) { border-right: none; }
+    .spotlight-stat:nth-child(-n+2) { border-bottom: 1px solid #ccc; }
+    .spotlight-links { flex-direction: column; align-items: stretch; }
+    .spotlight-link { text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -360,34 +417,8 @@
     <span>Monday, April 13, 2026</span>
   </div>
   <div class="paper-name">The Daily Forensic</div>
-  <div class="paper-tagline">Truth In Every Pixel — Science In Every Story</div>
+  <div class="paper-tagline">Truth In Every Pixel · Science In Every Story</div>
 </header>
-
-<!-- BREAKING TICKER -->
-<div class="breaking-bar">
-  <div class="ticker-track">
-    <span>⚡ Breaking: 87% facial similarity score sends shockwaves through global forensic community</span>
-    <span class="ticker-sep">◆</span>
-    <span>Nature walks into a room — something shifts</span>
-    <span class="ticker-sep">◆</span>
-    <span>Research team worked 12 consecutive minutes — findings described as "deeply unsettling in a very specific way"</span>
-    <span class="ticker-sep">◆</span>
-    <span>The global forensic community did not ask for this · And yet · Here we are</span>
-    <span class="ticker-sep">◆</span>
-    <span>Vol. XLII · No. 102 now in circulation · Read now</span>
-    <span class="ticker-sep">◆</span>
-    <span>⚡ Breaking: 87% facial similarity score sends shockwaves through global forensic community</span>
-    <span class="ticker-sep">◆</span>
-    <span>Nature walks into a room — something shifts</span>
-    <span class="ticker-sep">◆</span>
-    <span>Research team worked 12 consecutive minutes — findings described as "deeply unsettling in a very specific way"</span>
-    <span class="ticker-sep">◆</span>
-    <span>The global forensic community did not ask for this · And yet · Here we are</span>
-    <span class="ticker-sep">◆</span>
-    <span>Vol. XLII · No. 102 now in circulation · Read now</span>
-    <span class="ticker-sep">◆</span>
-  </div>
-</div>
 
 <!-- HERO -->
 <section class="hero">
@@ -411,7 +442,7 @@
       <div class="about-stat">VII</div>
       <div class="about-stat-label">Reports Filed · Vol. XLII</div>
       <p class="about-body">
-        We are a forensic cultural analysis unit operating out of Bangalore, staffed by researchers with access to Google Images and very strong opinions. Our team works around the clock — for up to twelve consecutive minutes — to bring you findings the scientific community did not ask for, but absolutely cannot ignore.
+        We are a forensic cultural analysis unit operating out of Bangalore, staffed by researchers with access to Google Images and very strong opinions. Our team works around the clock, for up to twelve consecutive minutes, to bring you findings the scientific community did not ask for, but absolutely cannot ignore.
       </p>
     </div>
     <div class="about-divider"></div>
@@ -429,14 +460,49 @@
 <!-- MARQUEE -->
 <div class="marquee-band">
   <div class="marquee-inner">
-    FORENSIC <span class="msep">✦</span> ANALYSIS <span class="msep">✦</span> TRUTH <span class="msep">✦</span> EVERY PIXEL <span class="msep">✦</span> FORENSIC <span class="msep">✦</span> ANALYSIS <span class="msep">✦</span> TRUTH <span class="msep">✦</span> EVERY PIXEL <span class="msep">✦</span> FORENSIC <span class="msep">✦</span> ANALYSIS <span class="msep">✦</span> TRUTH <span class="msep">✦</span> EVERY PIXEL <span class="msep">✦</span>
+    FORENSIC <span class="msep">&bull;</span> ANALYSIS <span class="msep">&bull;</span> TRUTH <span class="msep">&bull;</span> EVERY PIXEL <span class="msep">&bull;</span> FORENSIC <span class="msep">&bull;</span> ANALYSIS <span class="msep">&bull;</span> TRUTH <span class="msep">&bull;</span> EVERY PIXEL <span class="msep">&bull;</span> FORENSIC <span class="msep">&bull;</span> ANALYSIS <span class="msep">&bull;</span> TRUTH <span class="msep">&bull;</span> EVERY PIXEL <span class="msep">&bull;</span>
   </div>
 </div>
+
+<!-- SPECIAL SECTION SPOTLIGHT -->
+<section class="section-spotlight reveal">
+  <div class="spotlight-box">
+    <div class="spotlight-eyebrow">A Special Section of The Daily Forensic</div>
+    <div class="spotlight-name">The Attendance Files</div>
+    <div class="spotlight-tag">All The Absences That&rsquo;s Fit To Print</div>
+    <div class="spotlight-rule"></div>
+    <p class="spotlight-body">
+      The register, read line by line. The Attendance Files is this paper's standing attendance-forensics desk: one register, ninety-two school days, every absence counted, every Wednesday accounted for. Now featuring the Parth Sarthi Attendance Dossier: forty of ninety-two days present, and one unexplained sixteen-day block in the middle of the year.
+    </p>
+    <div class="spotlight-stats">
+      <div class="spotlight-stat">
+        <div class="spotlight-stat-num">92</div>
+        <div class="spotlight-stat-label">School Days</div>
+      </div>
+      <div class="spotlight-stat">
+        <div class="spotlight-stat-num">52</div>
+        <div class="spotlight-stat-label">Absences Recorded</div>
+      </div>
+      <div class="spotlight-stat">
+        <div class="spotlight-stat-num">43.5%</div>
+        <div class="spotlight-stat-label">Attendance Rate</div>
+      </div>
+      <div class="spotlight-stat">
+        <div class="spotlight-stat-num">16</div>
+        <div class="spotlight-stat-label">Consecutive Days Missing</div>
+      </div>
+    </div>
+    <div class="spotlight-links">
+      <a class="spotlight-link solid" href="https://thedailyforensic.github.io/the-attendence-files/Home/">Visit The Attendance Files →</a>
+      <a class="spotlight-link" href="https://thedailyforensic.github.io/the-attendence-files/parth-sarthi-dossier/">Read The Parth Sarthi Dossier →</a>
+    </div>
+  </div>
+</section>
 
 <!-- CASES -->
 <section class="cases-section">
   <div class="cases-header reveal">
-    <div class="section-label">Filed Reports — Vol. XLII</div>
+    <div class="section-label">Filed Reports · Vol. XLII</div>
     <h2 class="cases-title">Dossiers &amp; <em>Investigations</em></h2>
   </div>
 
@@ -445,7 +511,7 @@
     <a class="case-card reveal reveal-d1" href="https://thedailyforensic.github.io/bala-obama-face-analysis.com/" target="_blank" rel="noopener">
       <div class="case-meta">Vol. XLII · No. 98 · April 8, 2026</div>
       <div class="case-badge">Investigative Facial Analysis</div>
-      <h3 class="case-headline">Separated By an Ocean, a Decade, and the Presidency —<br><em>But Not By Cheekbones</em></h3>
+      <h3 class="case-headline">Separated By an Ocean, a Decade, and the Presidency,<br><em>But Not By Cheekbones</em></h3>
       <div class="case-byline-row">
         By <span>Dr. Rohan Pixel</span> · Forensic Correspondent · The Daily Forensic
       </div>
@@ -458,7 +524,7 @@
         </div>
       </div>
       <p class="case-excerpt">
-        A landmark forensic investigation into the uncanny resemblance between Barack Obama, 44th President of the United States, and Bala Murali Krishna M — 15-year-old village boy, Hindu, Jew, grocery store priest, Roblox veteran. The implications are profound, far-reaching, and entirely unexplained by conventional genetics, geography, or common sense.
+        A landmark forensic investigation into the uncanny resemblance between Barack Obama, 44th President of the United States, and Bala Murali Krishna M: 15-year-old village boy, Hindu, Jew, grocery store priest, Roblox veteran. The implications are profound, far-reaching, and entirely unexplained by conventional genetics, geography, or common sense.
       </p>
       <div class="case-cta">Read Full Investigation →</div>
     </a>
@@ -479,7 +545,7 @@
         </div>
       </div>
       <p class="case-excerpt">
-        A forensic-cultural investigation into the astonishing resemblance between Mahatma Gandhi — Father of the Indian Nation, Apostle of Peace — and Ritvik, known universally as "Nature." The resemblance runs across the physical, the philosophical, the habitual, and the comedic. It demands documentation.
+        A forensic-cultural investigation into the astonishing resemblance between Mahatma Gandhi (Father of the Indian Nation, Apostle of Peace) and Ritvik, known universally as "Nature." The resemblance runs across the physical, the philosophical, the habitual, and the comedic. It demands documentation.
       </p>
       <div class="case-cta">Read Full Investigation →</div>
     </a>
@@ -500,7 +566,7 @@
         </div>
       </div>
       <p class="case-excerpt">
-        A fully sourced, peer-reviewed forensic investigation into the hobbies, habits, personality profile, and questionable road presence of Mohammad Aahil Ayan Ahmad — Muslim, French sympathiser, sworn devotee of Lewis Hamilton, underage Bajaj Avenger operator of deeply concerning legal standing, and best friend to one Taraksha Panda.
+        A fully sourced, peer-reviewed forensic investigation into the hobbies, habits, personality profile, and questionable road presence of Mohammad Aahil Ayan Ahmad: Muslim, French sympathiser, sworn devotee of Lewis Hamilton, underage Bajaj Avenger operator of deeply concerning legal standing, and best friend to one Taraksha Panda.
       </p>
       <div class="case-cta">Read Full Dossier →</div>
     </a>
@@ -521,7 +587,7 @@
         </div>
       </div>
       <p class="case-excerpt">
-        A comprehensive forensic investigation into one of 11th grade's most formidable presences — a confirmed Slytherin, a distributor of Draco Malfoy edits at volumes that have taxed the storage capacity of at least one affiliated device, and the operating centre of an affiliate network that numbers exactly two.
+        A comprehensive forensic investigation into one of 11th grade's most formidable presences: a confirmed Slytherin, a distributor of Draco Malfoy edits at volumes that have taxed the storage capacity of at least one affiliated device, and the operating centre of an affiliate network that numbers exactly two.
       </p>
       <div class="case-cta">Read Full Dossier →</div>
     </a>
@@ -542,9 +608,30 @@
         </div>
       </div>
       <p class="case-excerpt">
-        A comprehensive, unauthorised, and frankly overdue investigation into Manas — UP born, Bangalore based, gym obsessed, California frequenting, and the logistical marvel of his romantic calendar. Compiled by people who love him and are also slightly concerned.
+        A comprehensive, unauthorised, and frankly overdue investigation into Manas: UP born, Bangalore based, gym obsessed, California frequenting, and the logistical marvel of his romantic calendar. Compiled by people who love him and are also slightly concerned.
       </p>
       <div class="case-cta">Read Full Investigation →</div>
+    </a>
+
+    <a class="case-card reveal reveal-d2" href="https://thedailyforensic.github.io/the-attendence-files/parth-sarthi-dossier/">
+      <div class="case-meta">Vol. XLII · No. 117 · October 2, 2026</div>
+      <div class="case-badge">Enhanced Absence Edition</div>
+      <h3 class="case-headline">Fifty-Two Absences, Ninety-Two School Days, and One Unbroken Sixteen-Day Vanishing:<br><em>The Parth Sarthi Attendance Dossier</em></h3>
+      <div class="case-byline-row">
+        By <span>Dr. Rohan Pixel</span> · Forensic Correspondent · The Daily Forensic
+      </div>
+      <div class="case-score-box">
+        <div class="case-score-num">43.5%</div>
+        <div class="case-score-info">
+          Overall Attendance Rate · 40 of 92<br>
+          Rank In School: 1417 of 1420<br>
+          One Unbroken 16-Day Block
+        </div>
+      </div>
+      <p class="case-excerpt">
+        Grade 11 Science INT A, Roll 19, was recorded present on 40 of 92 school days. The Wednesdays, the blocks, the class median of 16 and the sixteen consecutive misses in the middle of the year are examined here, at length, and without rounding.
+      </p>
+      <div class="case-cta">Read Full Dossier →</div>
     </a>
 
   </div>
@@ -557,13 +644,13 @@
     Then we started measuring.<br>
     And the numbers kept coming back <span class="gold">consistent.</span>"
   </blockquote>
-  <cite>— Senior Analyst · Identity Withheld · For Reasons of Professional Dignity</cite>
+  <cite>Senior Analyst · Identity Withheld · For Reasons of Professional Dignity</cite>
 </section>
 
 <!-- FOOTER -->
 <footer class="paper-footer">
   <div class="footer-name">The Daily Forensic</div>
-  <div class="footer-tagline">Truth In Every Pixel — Science In Every Story</div>
+  <div class="footer-tagline">Truth In Every Pixel · Science In Every Story</div>
   <div class="footer-rule"></div>
   © 2026 The Daily Forensic · All investigations conducted with maximum rigour · Bangalore, India · Vol. XLII
   <br>
@@ -591,6 +678,16 @@
     });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // reveal fallback (viewport + timer) so content can never stay hidden
+  function revealInView() {
+    document.querySelectorAll('.reveal:not(.in)').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.95) el.classList.add('in');
+    });
+  }
+  window.addEventListener('scroll', revealInView, { passive: true });
+  window.addEventListener('load', revealInView);
+  setTimeout(revealInView, 1500);
 </script>
 </body>
 </html>
